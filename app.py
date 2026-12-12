@@ -1,4 +1,4 @@
-"""Aplicação principal Flask-OpenAPI3 do módulo SolarStorage LFP-Health ML."""
+"""Aplicação principal Flask-OpenAPI3 do módulo VoltGuard — EV Battery Health ML."""
 
 from flask import redirect
 from flask_cors import CORS
@@ -7,11 +7,11 @@ from model.prediction import init_db
 from controllers.prediction_controller import prediction_bp
 
 info = Info(
-    title="SolarStorage — LFP Battery Health API",
+    title="VoltGuard — EV Battery Health API",
     version="1.0.0",
     description=(
-        "API de diagnóstico preditivo do Estado de Saúde (SoH) de bancos de baterias "
-        "LiFePO4 integrada ao ecossistema SolarStorage."
+        "API de diagnóstico preditivo do Estado de Saúde (SoH) de packs de baterias "
+        "LiFePO4 em veículos elétricos (EVs)."
     ),
 )
 

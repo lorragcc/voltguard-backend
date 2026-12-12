@@ -13,7 +13,7 @@ class PredictionPathSchema(BaseModel):
 
 
 class LfpBatteryInputSchema(BaseModel):
-    """Indicadores operacionais extraídos do BMS do banco de baterias LFP."""
+    """Indicadores operacionais extraídos do BMS do pack LFP do veículo elétrico."""
 
     cycle_count: int = Field(
         ..., ge=0, le=5000,

@@ -1,4 +1,4 @@
-"""Endpoints REST para diagnóstico de saúde de baterias LFP e histórico."""
+"""Endpoints REST para diagnóstico de saúde de baterias LFP em veículos elétricos."""
 
 import os
 from pathlib import Path
@@ -18,7 +18,7 @@ DEFAULT_MODEL_PATH = BASE_DIR / "artifacts" / "lfp_soh_model.pkl"
 
 pred_tag = Tag(
     name="Diagnóstico LFP (SoH)",
-    description="Classificação de saúde operacional de baterias LiFePO4 e histórico",
+    description="Classificação de saúde operacional de baterias LiFePO4 em veículos elétricos",
 )
 
 prediction_bp = APIBlueprint(
