@@ -1,4 +1,4 @@
-VoltGuard — EV Battery Health API & Embedded ML Service
+## 🔋 VoltGuard — EV Battery Health API & Embedded ML Service
 
 API RESTful desenvolvida em **Python 3** com **Flask-OpenAPI3**, **SQLAlchemy**, **Pydantic** e **Scikit-Learn** para diagnóstico preditivo do Estado de Saúde (*State of Health* — $\text{SoH}$) e risco operacional de **Baterias de Fosfato de Ferro-Lítio ($\text{LiFePO}_4$ / LFP) em Veículos Elétricos ($\text{EV}$)** no ecossistema **VoltGuard**.
 
