@@ -200,6 +200,16 @@ O treinamento foi estruturado no Google Colab carregando o dataset diretamente v
 2. **Otimização de Hiperparâmetros (`GridSearchCV`):** Ajuste fino utilizando o mesmo `StratifiedKFold(10)`, selecionando o *pipeline* **`cart-orig`** (`DecisionTreeClassifier` com critério `gini` e `max_depth=4`), que atingiu **$99,54\%$ de acurácia média na CV** e **$99,64\%$ no teste inédito** sem *overfitting*.
 3. **Exportação de Artefatos:** Persistência do conjunto de validação *holdout* inédito (`artifacts/golden_dataset.csv`) **antes** do retreino completo e serialização do *pipeline* vencedor (`artifacts/lfp_soh_model.pkl`) para auditoria contínua.
 
+### 6. Reflexão sobre Desenvolvimento de Software Seguro
+
+Aplicando os princípios de **Desenvolvimento de Software Seguro** ao contexto de telemetria de baterias em veículos elétricos ($\text{EV}$), o **VoltGuard** incorpora quatro mecanismos de proteção e privacidade desde a concepção (*Security & Privacy by Design*):
+
+1. **Anonimização e Minimização de Dados (LGPD):** Durante a preparação do *dataset* e na definição do contrato da API, quaisquer identificadores de veículo, chassi (VIN), proprietário ou localização geográfica são descartados. O modelo opera exclusivamente sobre $6$ grandezas físico-operacionais anônimas do *pack* (`cycle_count`, `battery_temp_c`, `internal_resistance_mohm`, `fast_charge_pct`, `avg_c_rate`, `depth_of_discharge_pct`), impossibilitando a reidentificação de condutores ou frotas.
+2. **Validação Defensiva de Fronteira (*Input Validation* — OWASP):** Todos os *payloads* recebidos pela API passam por validação estrita de tipo e faixa física via **Pydantic v2** (`LfpBatteryInputSchema`), bloqueando injeção de tipos malformados ou valores fisicamente impossíveis (`HTTP 422`) antes que atinjam o modelo ou o banco de dados.
+3. **Prevenção de *SQL Injection* via ORM:** Toda a persistência no SQLite é realizada por meio de consultas parametrizadas do **SQLAlchemy**, eliminando concatenação direta de strings SQL.
+4. **Integridade da Cadeia de Suprimentos de ML (*Model Provenance*):** Como arquivos serializados com `joblib`/`pickle` podem representar risco de execução arbitrária caso adulterados, o back-end carrega o artefato apenas de diretório interno controlado (`artifacts/lfp_soh_model.pkl`), nunca aceitando *uploads* externos de modelos, além de validar seu comportamento via *Quality Gate* automatizado no `PyTest`.
+
+
 ---
 
 ## 🧪 Endpoints da API (Resumo RESTful)
