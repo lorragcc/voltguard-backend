@@ -6,6 +6,8 @@ Diferente de químicas baseadas em óxidos metálicos (como NMC ou LCO), a curva
 
 - **Repositório Front-End (Interface Web):** [`voltguard-frontend`](https://github.com/lorragcc/voltguard-frontend)
 - **Documentação Interativa da API (Swagger UI):** disponível em `http://127.0.0.1:5000/openapi/swagger` após iniciar o servidor.
+- **Vídeo de Apresentação (Demonstração Full-Stack):** [Assistir à apresentação do VoltGuard](https://youtu.be/SOWDSUtq62c)
+- **Notebook de Treinamento (Google Colab):** [Abrir notebook executável no Colab](https://colab.research.google.com/drive/1TPBiIbQOdNi_XSEtzK_tjE0rP7Pc2VQp#scrollTo=qXK9shhCL6f8)
 
 ---
 
