@@ -133,7 +133,11 @@ Selecionamos $6$ indicadores físico-operacionais representativos das quatro dim
 - **Definição Preventiva da Classe Alvo ($Y$):** Como o fim de vida útil automotivo ($\text{EoL}$) ocorre em $\text{SoH} = 80,0\%$, adotamos o corte preventivo em **$\text{SoH} = 85,0\%$**:
   - `0` (**`healthy`**): $\text{SoH} \ge 85,0\%$ (operação nominal).
   - `1` (**`degraded`**): $\text{SoH} < 85,0\%$ (alerta preventivo de manutenção).
-- **Prevenção de *Target Leakage*:** As colunas contínuas e categóricas de desfecho (`state_of_health_pct`, `remaining_useful_life_cycles`, `capacity_fade_pct`, `degradation_category` e `failure_risk_label`) e identificadores são descartados imediatamente após a criação do rótulo binário, antes da divisão treino/teste ($80\% / 20\%$ estratificado com `seed = 7`).
+- - **Prevenção de *Target Leakage* e Minimização de Dados:** Antes da divisão treino/teste ($80\% / 20\%$ estratificado), descartamos explicitamente:
+  - `state_of_health_pct` e `capacity_fade_pct` ($100\% - \text{SoH}$), por conterem matematicamente a própria resposta do alvo e exigirem ensaio completo não disponível em tempo real no BMS;
+  - `remaining_useful_life_cycles` ($\text{RUL}$), por ser uma grandeza futura (*look-ahead*) conhecida apenas ao fim da vida útil da bateria;
+  - `degradation_category` e `failure_risk_label`, por serem rótulos derivados diretamente do estado de degradação;
+  - Identificadores de unidade/veículo, prevenindo tanto memorização espúria pelo modelo quanto violação de privacidade (LGPD).
 - **Tratamento de Ruído, Escalas Distintas e Calibração de Limiar:** Como `cycle_count` ($0$ a $5000$) e `avg_c_rate` ($0,01$ a $5,00$) operam em ordens de grandeza distintas e a base contém lacunas pontuais de leitura (*missing values*), o *pipeline* encapsula **`SimpleImputer(strategy="median")`** ajustado exclusivamente nos *folds* de treino (`StratifiedKFold(10)`). Na etapa de inferência, aplica-se o limiar calibrado **`DECISION_THRESHOLD = 0.25`** para minimizar falsos negativos em frotas elétricas.
 
 ### 2. MVP Canvas — *VoltGuard LFP-Health ML*
