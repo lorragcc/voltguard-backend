@@ -14,13 +14,14 @@ Diferente de químicas baseadas em óxidos metálicos (como NMC ou LCO), a curva
 
 ## 🚀 Tecnologias Utilizadas
 
-- **Python 3.10+**
-- **Flask 3.0+ & Flask-OpenAPI3** — Framework web micro com geração automática de documentação Swagger/RapiDoc.
-- **Scikit-Learn 1.6.1** — *Pipeline* de classificação embarcado (`SimpleImputer` + estimador otimizado) com versão fixada para evitar *train-serving skew*.
-- **SQLAlchemy 2.0+** — ORM relacional para persistência do histórico de diagnósticos em **SQLite 3**.
-- **Pydantic 2.0+** — Validação rigorosa de contratos DTO e limites físicos dos sensores BMS veiculares.
-- **Flask-CORS** — Habilitação de requisições *Cross-Origin* para integração com o front-end.
-- **PyTest & Flake8** — Auditoria automatizada de métricas do modelo (*Quality Gate*), testes funcionais caixa-preta (`CT01` a `CT12`) e análise estática PEP-8.
+* **Python 3.10+**
+* **Flask 3.0+ & Flask-OpenAPI3 (4.3.2)** — Framework web micro com geração automática de documentação Swagger/RapiDoc.
+* **Scikit-Learn 1.6.1 & Joblib (1.6.0)** — *Pipeline* de classificação embarcado (`SimpleImputer` + estimador otimizado) com versões fixadas para evitar *train-serving skew* e garantir compatibilidade de desserialização.
+* **Pandas (3.1.2) & NumPy (2.4.6)** — Manipulação e vetorização dos dados tabulares da telemetria BMS.
+* **SQLAlchemy (2.1.10)** — ORM relacional para persistência do histórico de diagnósticos em **SQLite 3**.
+* **Pydantic (2.14.4)** — Validação rigorosa de contratos DTO e limites físicos dos sensores BMS veiculares.
+* **Flask-CORS (6.0.5)** — Habilitação de requisições *Cross-Origin* para integração com o front-end.
+* **Pytest (9.2.0) & Flake8 (7.5.0)** — Auditoria automatizada de métricas do modelo (*Quality Gate*), testes funcionais caixa-preta (`CT01` a `CT12`) e análise estática PEP-8.
 
 ---
 
